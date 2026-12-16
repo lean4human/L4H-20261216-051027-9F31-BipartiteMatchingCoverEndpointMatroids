@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "bce3960d1680855a096e46eb47508037409245496722ea388f87f5539d4bde77",
-      "source": {
-        "revision": "d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
-        "path": "README.md",
-        "sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5",
-        "authors": [
-          "Open Problem Garden"
-        ],
-        "locator": "Open Problem Garden, node 382, Discussion, bipartite reduction to matroid intersection",
-        "prior_credit": "Open Problem Garden gives this reduction in the discussion of the Aharoni–Berger conjecture. Its explicit endpoint rule describes a partition matroid with unit capacities. The word uniform there need not apply to the entire edge set."
-      },
       "reading": {
         "en": {
           "statement": "In a finite simple bipartite graph, take the matroids on its edges defined by distinct left and distinct right endpoints, respectively. Each ranks every edge subset by the number of its corresponding endpoints. Common independence is equivalent to being a matching. Each edge bipartition gives a vertex cover of size equal to its rank sum. Conversely, every vertex cover gives a bipartition whose rank sum is at most the cover size. Thus the two minima agree.",
@@ -35,7 +23,43 @@
           "title": "二部图的匹配与覆盖及两侧端点拟阵",
           "value": "这一归约同时刻画匹配和 König 定理中的最小覆盖数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Either side of the partition may be empty. An empty graph has empty endpoint images and the empty cover.",
+        "correspondence": {
+          "conclusion": "The assertion compares all partitions and all covers in both directions, and identifies common independent subsets with matchings.",
+          "correspondence": "For a given cover put every edge whose left endpoint is covered on the left and all remaining edges on the right. Every right endpoint thus selected belongs to the cover. In the reverse direction take the two endpoint images of a partition. A basis chooses one edge per distinct endpoint in each part.",
+          "definitions": "Comapping the free matroid makes independence equivalent to injectivity of the endpoint map on the selected edges.",
+          "hypotheses": "Use separate finite vertex classes and index the actual edges by a third finite type. No two edges have the same pair of endpoints. The partition consists of any subset of the edges and its complement.",
+          "reviewer": "site-review-TfsbAuwrToVgurnlgurXHOjfJmkIo9WdheQDhK-XrvQ",
+          "scope": "The two finite minimization problems have feasible points, so mutual bounds imply equality. Equivalence of feasible sets also identifies their maximum cardinalities.",
+          "source_statement": "In a finite simple bipartite graph, take the matroids on its edges defined by distinct left and distinct right endpoints, respectively. Each ranks every edge subset by the number of its corresponding endpoints. Common independence is equivalent to being a matching. Each edge bipartition gives a vertex cover of size equal to its rank sum. Conversely, every vertex cover gives a bipartition whose rank sum is at most the cover size. Thus the two minima agree."
+        },
+        "dependencies": "Matroid comaps of the free matroid, ranks and finite set images.",
+        "domains": "Finite simple bipartite graphs, including isolated vertices.",
+        "evidence": {
+          "audit_sha256": "8a253158abf835956633b2d3472489d60a52e4d5ea3ce93aca20ccd99fa3f90d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0cd663b791af2d17bff27794cd408ff9fe0002570b4eea043b8d547c47184a40"
+        },
+        "nonvacuity": "A single edge has rank one in each matroid and has a one-vertex cover.",
+        "preparer": "site-publication-d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
+        "reviewer": "site-review-TfsbAuwrToVgurnlgurXHOjfJmkIo9WdheQDhK-XrvQ",
+        "source_sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5",
+        "target_digest": "bce3960d1680855a096e46eb47508037409245496722ea388f87f5539d4bde77"
+      },
+      "source": {
+        "authors": [
+          "Open Problem Garden"
+        ],
+        "locator": "Open Problem Garden, node 382, Discussion, bipartite reduction to matroid intersection",
+        "path": "README.md",
+        "prior_credit": "Open Problem Garden gives this reduction in the discussion of the Aharoni–Berger conjecture. Its explicit endpoint rule describes a partition matroid with unit capacities. The word uniform there need not apply to the entire edge set.",
+        "revision": "d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
+        "sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5"
+      },
+      "state": "ready",
+      "target_digest": "bce3960d1680855a096e46eb47508037409245496722ea388f87f5539d4bde77"
     }
   }
 }
