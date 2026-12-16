@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "左侧为空则不存在非空边集，空集独立符合单射条件。",
+      "clause": "left",
+      "conclusion": "左端点重复当且仅当有不同两边同属该侧一个块。",
+      "definitions": "沿左端点函数拉回自由拟阵，独立等于在子集上左端点单射。",
+      "dependencies": "自由拟阵的所有子集独立，拉回只额外要求原像上的单射。",
+      "hypotheses": "边的端点对单射允许不同边左端点相同，右端点此时须不同。",
+      "nonvacuity": "两条以不同右点为终点的同源边不能同时取入第一拟阵。",
+      "quantifiers": "任给两侧端点函数和实际边子集，检查第一侧的独立条件。",
+      "scope_and_credit": "题源归约第一侧明确用端点判据，逐块容量为一的解释准确。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单边子集在每一侧的投影都自动满足单射条件。",
+      "clause": "right",
+      "conclusion": "第二侧独立和右投影在所选边上单射互为充要条件。",
+      "definitions": "第二拟阵把边按右端点分组，每块最多选一条边。",
+      "dependencies": "右侧同样用自由拟阵的拉回，不依赖两侧顶点数相等。",
+      "hypotheses": "左右型分别编号，无须对左右型之间再假设编号互异。",
+      "nonvacuity": "两条不同起点同一终点的边可过第一侧而不能过第二侧。",
+      "quantifiers": "对同一子集还要检查另一侧函数，不能独立选择第二个子集。",
+      "scope_and_credit": "页面同一句逐侧定义，右侧条件在目标中单独列出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集两侧像均为空，单条边左右各贡献一个端点。",
+      "clause": "rank",
+      "conclusion": "两个等式分别把两侧秩与各自像的大小精确对应。",
+      "definitions": "端点像集合的自然数基数恰为该侧不同端点数。",
+      "dependencies": "每个非空纤维任选一条达到像大小，独立性又限制每块至多一条。",
+      "hypotheses": "边和两侧均有限，延展秩取自然数与有限基数相容。",
+      "nonvacuity": "两条同源异终的边左秩为一右秩为二，可区分两侧。",
+      "quantifiers": "对每个边子集同时计算左右两侧的秩，包括非最优子集。",
+      "scope_and_credit": "还原讨论中对任意边子集的秩公式，超出只求最优匹配的结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若第一部为空，则仅取全部边的右端点，仍覆盖全部边。",
+      "clause": "cover",
+      "conclusion": "这对集合覆盖全部边，其大小由两侧像基数相加给出秩和。",
+      "definitions": "前者的左像与后者的右像构成一对顶点集合。",
+      "dependencies": "覆盖谓词逐边作析取，代价等式由两侧秩公式代入。",
+      "hypotheses": "每条边必在其中一部，选定的一侧端点必属于对应像。",
+      "nonvacuity": "左侧为星心时分给第一部的所有星边只需一个左点。",
+      "quantifiers": "任取边子集，以它和相对全部实际边的补集作为两个部分。",
+      "scope_and_credit": "网页最小覆盖不超过最小秩和的一向有逐分拆的见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若覆盖两侧均空，只能没有边，空分拆以零代价满足结论。",
+      "clause": "reverse",
+      "conclusion": "两侧像分别包含于原覆盖两侧，基数相加得到所需上界。",
+      "definitions": "取左端点在左覆盖中的所有边作第一部，其余全放第二部。",
+      "dependencies": "有限集合基数单调性与逐侧秩公式给出代价比较。",
+      "hypotheses": "原覆盖保证其余边的右端点均在右覆盖内，无须最优性。",
+      "nonvacuity": "含冗余孤立点的覆盖仍可用，所得不等式可以严格。",
+      "quantifiers": "对每个已给覆盖都要求存在一个代价受控的分拆。",
+      "scope_and_credit": "本轮处置说明补出了逐覆盖的构造，网页讨论给出的最小值相等正可由两个方向推出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和单元素集没有相异的边对，都满足匹配条件。",
+      "clause": "matching",
+      "conclusion": "两侧同时独立与构成匹配之间使用双向等价。",
+      "definitions": "有一个端点相同就冲突，边互异时两个投影都必须不同。",
+      "dependencies": "两个投影单射分别等价于对应端点不重复，再合取即可。",
+      "hypotheses": "边编号代表实际边，端点对单射使该模型覆盖有限简单二部图。",
+      "nonvacuity": "两条端点完全不相交的边可同时选入两侧拟阵。",
+      "quantifiers": "对同一子集内任意两条不同边逐对检查两个端点。",
+      "scope_and_credit": "同一可行子集族上比较大小即得最大匹配数，保留原归约末句。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0cd663b791af2d17bff27794cd408ff9fe0002570b4eea043b8d547c47184a40",
+  "repository": "lean4human/L4H-20261216-051027-9F31-BipartiteMatchingCoverEndpointMatroids",
+  "reviewer_operation": "site-review-TfsbAuwrToVgurnlgurXHOjfJmkIo9WdheQDhK-XrvQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核查网页从边集到两侧拟阵的完整归约。有限简单二部图可给左右顶点和实际边分别编号。逐侧的独立和秩公式、公共独立的匹配判据，以及任一分拆与任一覆盖两个方向的构造共同给出所需两个最优值。",
+  "source_digest": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5",
+  "target_id": "proposition"
+}
