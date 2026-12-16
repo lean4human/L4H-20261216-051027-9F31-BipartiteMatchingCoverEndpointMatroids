@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-051027-9F31-BipartiteMatchingCoverEndpointMatroids",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "bce3960d1680855a096e46eb47508037409245496722ea388f87f5539d4bde77",
+      "source": {
+        "revision": "d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
+        "path": "README.md",
+        "sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5",
+        "authors": [
+          "Open Problem Garden"
+        ],
+        "locator": "Open Problem Garden, node 382, Discussion, bipartite reduction to matroid intersection",
+        "prior_credit": "Open Problem Garden gives this reduction in the discussion of the Aharoni–Berger conjecture. Its explicit endpoint rule describes a partition matroid with unit capacities. The word uniform there need not apply to the entire edge set."
+      },
+      "reading": {
+        "en": {
+          "statement": "In a finite simple bipartite graph, take the matroids on its edges defined by distinct left and distinct right endpoints, respectively. Each ranks every edge subset by the number of its corresponding endpoints. Common independence is equivalent to being a matching. Each edge bipartition gives a vertex cover of size equal to its rank sum. Conversely, every vertex cover gives a bipartition whose rank sum is at most the cover size. Thus the two minima agree.",
+          "title": "Bipartite matchings and covers from two endpoint matroids",
+          "value": "The reduction identifies both the feasible matchings and the minimum cover size appearing in König’s theorem."
+        },
+        "zh": {
+          "statement": "对有限简单二部图，分别按左端点、右端点互异来定义边集上的两个拟阵。任意边子集的秩为该侧不同端点数，两者的公共独立集恰为匹配。每个边二分拆都给出一个大小等于秩和的顶点覆盖。反过来，任意顶点覆盖都给出一个秩和不超过其大小的边二分拆。因此两个最小值相同。",
+          "title": "二部图的匹配与覆盖及两侧端点拟阵",
+          "value": "这一归约同时刻画匹配和 König 定理中的最小覆盖数。"
+        }
+      }
+    }
+  }
 }
