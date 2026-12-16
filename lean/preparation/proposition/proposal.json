@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "no two edges",
+      "id": "left",
+      "lean_fragment": "(side382 a).Indep S ↔ Set.InjOn a S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "share an endpoint",
+      "id": "right",
+      "lean_fragment": "(side382 b).Indep S ↔ Set.InjOn b S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is the number of vertices",
+      "id": "rank",
+      "lean_fragment": "((side382 a).eRk S).toNat = (a '' S).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has minimum value",
+      "id": "cover",
+      "lean_fragment": "cover382 a b (a '' U) (b '' Uᶜ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has minimum value",
+      "id": "reverse",
+      "lean_fragment": "cover382 a b L R → ∃ U, cost382 a b U ≤ L.ncard + R.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if it is a matching",
+      "id": "matching",
+      "lean_fragment": "x ≠ y → a x ≠ a y ∧ b x ≠ b y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
+  "reading": {
+    "en": {
+      "contribution": "The reduction identifies both the feasible matchings and the minimum cover size appearing in König’s theorem.",
+      "credit": "Open Problem Garden gives this reduction in the discussion of the Aharoni–Berger conjecture. Its explicit endpoint rule describes a partition matroid with unit capacities. The word uniform there need not apply to the entire edge set.",
+      "motivation": "For a given cover put every edge whose left endpoint is covered on the left and all remaining edges on the right. Every right endpoint thus selected belongs to the cover. In the reverse direction take the two endpoint images of a partition. A basis chooses one edge per distinct endpoint in each part.",
+      "statement": "In a finite simple bipartite graph, take the matroids on its edges defined by distinct left and distinct right endpoints, respectively. Each ranks every edge subset by the number of its corresponding endpoints. Common independence is equivalent to being a matching. Each edge bipartition gives a vertex cover of size equal to its rank sum. Conversely, every vertex cover gives a bipartition whose rank sum is at most the cover size. Thus the two minima agree.",
+      "title": "Bipartite matchings and covers from two endpoint matroids"
+    },
+    "zh": {
+      "contribution": "这一归约同时刻画匹配和 König 定理中的最小覆盖数。",
+      "credit": "Open Problem Garden 在 Aharoni–Berger 猜想的讨论中给出此归约。题源的端点判据定义了各块容量为一的分割拟阵。文中的均匀性只适用于单个分块。",
+      "motivation": "给定覆盖，左端点已选的边全部分到左侧，其余边的右端点必已选。反向取两个部分各自的端点像即可覆盖所有边。每侧的基对每个不同端点恰选一条边。",
+      "statement": "对有限简单二部图，分别按左端点、右端点互异来定义边集上的两个拟阵。任意边子集的秩为该侧不同端点数，两者的公共独立集恰为匹配。每个边二分拆都给出一个大小等于秩和的顶点覆盖。反过来，任意顶点覆盖都给出一个秩和不超过其大小的边二分拆。因此两个最小值相同。",
+      "title": "二部图的匹配与覆盖及两侧端点拟阵"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-051027-9F31-BipartiteMatchingCoverEndpointMatroids",
+  "review_scope": {
+    "boundary_cases": "Either side of the partition may be empty. An empty graph has empty endpoint images and the empty cover.",
+    "correspondence": {
+      "conclusion": "The assertion compares all partitions and all covers in both directions, and identifies common independent subsets with matchings.",
+      "correspondence": "For a given cover put every edge whose left endpoint is covered on the left and all remaining edges on the right. Every right endpoint thus selected belongs to the cover. In the reverse direction take the two endpoint images of a partition. A basis chooses one edge per distinct endpoint in each part.",
+      "definitions": "Comapping the free matroid makes independence equivalent to injectivity of the endpoint map on the selected edges.",
+      "hypotheses": "Use separate finite vertex classes and index the actual edges by a third finite type. No two edges have the same pair of endpoints. The partition consists of any subset of the edges and its complement.",
+      "reviewer": "site-review-TfsbAuwrToVgurnlgurXHOjfJmkIo9WdheQDhK-XrvQ",
+      "scope": "The two finite minimization problems have feasible points, so mutual bounds imply equality. Equivalence of feasible sets also identifies their maximum cardinalities.",
+      "source_statement": "In a finite simple bipartite graph, take the matroids on its edges defined by distinct left and distinct right endpoints, respectively. Each ranks every edge subset by the number of its corresponding endpoints. Common independence is equivalent to being a matching. Each edge bipartition gives a vertex cover of size equal to its rank sum. Conversely, every vertex cover gives a bipartition whose rank sum is at most the cover size. Thus the two minima agree."
+    },
+    "dependencies": "Matroid comaps of the free matroid, ranks and finite set images.",
+    "domains": "Finite simple bipartite graphs, including isolated vertices.",
+    "nonvacuity": "A single edge has rank one in each matroid and has a one-vertex cover.",
+    "preparer": "site-publication-d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
+    "reviewer": "site-review-TfsbAuwrToVgurnlgurXHOjfJmkIo9WdheQDhK-XrvQ",
+    "source_sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5",
+    "target_digest": "bce3960d1680855a096e46eb47508037409245496722ea388f87f5539d4bde77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Open Problem Garden"
+    ],
+    "locator": "Open Problem Garden, node 382, Discussion, bipartite reduction to matroid intersection",
+    "path": "README.md",
+    "prior_credit": "Open Problem Garden gives this reduction in the discussion of the Aharoni–Berger conjecture. Its explicit endpoint rule describes a partition matroid with unit capacities. The word uniform there need not apply to the entire edge set.",
+    "revision": "d0a3c65291cf1ead72b17663ed4b18bc0a875bc9",
+    "sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5"
+  },
+  "source_digest": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5",
+  "sources": {
+    "README.md": {
+      "sha256": "63203cc9116b0610b6969259206459f1dd6f362ce09b31d6617b27b9cb8f9ea5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Matroid.Rank.ENat\n\nnoncomputable def side382 {n d : ℕ} (a : Fin n → Fin d) : Matroid (Fin n) :=\n  (Matroid.freeOn Set.univ).comap a\n\nnoncomputable def cost382 {n l r : ℕ} (a : Fin n → Fin l) (b : Fin n → Fin r) (U : Set (Fin n)) : ℕ :=\n  ((side382 a).eRk U).toNat + ((side382 b).eRk Uᶜ).toNat\n\ndef cover382 {n l r : ℕ} (a : Fin n → Fin l) (b : Fin n → Fin r)\n    (L : Set (Fin l)) (R : Set (Fin r)) : Prop :=\n  ∀ x, a x ∈ L ∨ b x ∈ R\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n l r : ℕ) (a : Fin n → Fin l) (b : Fin n → Fin r),\n    Function.Injective (fun x => (a x, b x)) →\n    (∀ S, ((side382 a).eRk S).toNat = (a '' S).ncard ∧\n      ((side382 b).eRk S).toNat = (b '' S).ncard ∧\n      ((side382 a).Indep S ↔ Set.InjOn a S) ∧ ((side382 b).Indep S ↔ Set.InjOn b S) ∧\n      ((side382 a).Indep S ∧ (side382 b).Indep S ↔\n        ∀ x ∈ S, ∀ y ∈ S, x ≠ y → a x ≠ a y ∧ b x ≠ b y)) ∧\n    (∀ U, cover382 a b (a '' U) (b '' Uᶜ) ∧\n      cost382 a b U = (a '' U).ncard + (b '' Uᶜ).ncard) ∧\n    (∀ L R, cover382 a b L R → ∃ U, cost382 a b U ≤ L.ncard + R.ncard)",
+    "state": "preparing",
+    "target_digest": "bce3960d1680855a096e46eb47508037409245496722ea388f87f5539d4bde77"
+  },
+  "target_id": "proposition"
+}
